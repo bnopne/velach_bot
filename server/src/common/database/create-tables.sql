@@ -96,11 +96,3 @@ CREATE TABLE "Migration" (
   "name" varchar(255) NOT NULL,
   "createdAt" timestamptz NOT NULL DEFAULT NOW()
 );
-
--- public."Admin" definition
-DROP TABLE IF EXISTS "Admin" CASCADE;
-
-CREATE TABLE "Admin" (
-  "userId" int8 PRIMARY KEY,
-  CONSTRAINT "Admin_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"(id) ON UPDATE CASCADE
-);

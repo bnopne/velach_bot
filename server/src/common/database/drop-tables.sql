@@ -21,6 +21,3 @@ DROP TABLE IF EXISTS "FeatureAnalytics" CASCADE;
 
 -- public."Migration" definition
 DROP TABLE IF EXISTS "Migration" CASCADE;
-
--- public."Admin" definition
-DROP TABLE IF EXISTS "Admin" CASCADE;
