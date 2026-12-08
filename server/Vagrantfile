@@ -97,4 +97,19 @@ Vagrant.configure("2") do |config|
       chmod 600 /home/vagrant/.ssh/authorized_keys
     SHELL
   end
+
+  config.vm.define "db" do |db|
+    config.vm.box = "ubuntu/jammy64"
+    config.vm.network "forwarded_port", guest: 5432, host: 5432
+    config.vm.provision "shell", inline: <<-SHELL
+      apt-get update
+      apt-get install -y postgresql
+  	  sed -i "s|#listen_addresses = 'localhost'|listen_addresses = '*'|g" /etc/postgresql/14/main/postgresql.conf
+  	  sed -i "s|127.0.0.1/32|0.0.0.0/0|g" /etc/postgresql/14/main/pg_hba.conf
+  	  systemctl restart postgresql.service
+  	  sudo -u postgres psql -c "CREATE USER velach_bot WITH PASSWORD 'pass';"
+  	  sudo -u postgres psql -c "CREATE DATABASE velach_bot;"
+  	  sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE velach_bot TO velach_bot;"
+    SHELL
+  end
 end
